@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { HiCheckCircle } from 'react-icons/hi';
+import { HiCheckCircle } from 'react-icons/hi2';
 import { FaPalette, FaPhotoVideo, FaLaptopCode, FaBullhorn, FaRobot, FaRocket, FaStar } from 'react-icons/fa';
 
 export default function ServiceCard({ service, index }) {

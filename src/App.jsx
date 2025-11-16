@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { QueryProvider } from "./contexts/QueryContext";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import ScrollToTop from "./components/common/ScrollTop"; 
-import RarevocHome from "./pages/Rarevoc";
+import SchoolHome from "./pages/School";
 import { motion } from "framer-motion";
 
 function App() {
@@ -19,7 +19,7 @@ function App() {
                 transition={{ duration: 0.5 }}
               >
                 <Routes>
-                  <Route path="/" element={<RarevocHome />} />
+                  <Route path="/" element={<SchoolHome />} />
                 </Routes>
               </motion.div>
             </main>

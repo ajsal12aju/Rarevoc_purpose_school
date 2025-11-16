@@ -4,16 +4,16 @@ import CursorTrail from '../../components/effects/CursorTrail';
 import PageLoader from '../../components/common/PageLoader';
 import ScrollProgress from '../../components/common/ScrollProgress';
 import Hero from './Hero';
-import ServiceShowcase from '../../components/sections/ServiceShowcase';
 import About from './About';
-import Services from './Services';
-import Portfolio from './Portfolio';
-import Testimonials from './Testimonials';
+import Programs from './Programs';
+import SuccessStories from './SuccessStories';
+import StudentTestimonials from './StudentTestimonials';
+import Admissions from './Admissions';
 import Contact from './Contact';
 import Footer from '../../components/layout/FooterNew';
 import StickyCallAction from '../../components/common/StickyCallAction';
 
-export default function RarevocHome() {
+export default function SchoolHome() {
   useEffect(() => {
     // Smooth scroll behavior
     document.documentElement.style.scrollBehavior = 'smooth';
@@ -31,11 +31,11 @@ export default function RarevocHome() {
         <CursorTrail />
         <Navigation />
         <Hero />
-        <ServiceShowcase />
         <About />
-        <Services />
-        <Portfolio />
-        <Testimonials />
+        <Programs />
+        <SuccessStories />
+        <StudentTestimonials />
+        <Admissions />
         <Contact />
         <Footer />
         <StickyCallAction />

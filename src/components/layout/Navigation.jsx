@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiMenu, HiX } from 'react-icons/hi';
+import { HiBars3, HiXMark } from 'react-icons/hi2';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
-  { name: 'Services', href: '#services' },
-  { name: 'Portfolio', href: '#portfolio' },
+  { name: 'Programs', href: '#programs' },
   { name: 'About', href: '#about' },
+  { name: 'Success Stories', href: '#success-stories' },
+  { name: 'Admissions', href: '#admissions' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -38,7 +39,7 @@ export default function Navigation() {
             className="text-3xl font-display font-bold gradient-text hover:scale-105 transition-transform"
             whileHover={{ scale: 1.05 }}
           >
-            RAREVOC
+            RAREVOC PURPOSE SCHOOL
           </motion.a>
 
           {/* Desktop Menu */}
@@ -70,7 +71,7 @@ export default function Navigation() {
             className="md:hidden text-primary-yellow text-3xl"
             onClick={() => setIsOpen(!isOpen)}
           >
-            {isOpen ? <HiX /> : <HiMenu />}
+            {isOpen ? <HiXMark /> : <HiBars3 />}
           </button>
         </div>
       </div>

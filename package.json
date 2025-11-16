@@ -1,8 +1,10 @@
 {
-  "name": "rarevoc",
+  "name": "rarevoc-purpose-school",
+  "description": "Rarevoc Purpose School - Transforming Kerala Youth with AI-Ready Skills & Clear Career Direction",
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "keywords": ["education", "skill development", "career guidance", "AI readiness", "Kerala youth"],
   "engines": {
     "node": "18.x",
     "npm": ">=8.0.0"
