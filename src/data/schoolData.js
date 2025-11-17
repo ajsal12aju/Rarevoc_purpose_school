@@ -5,7 +5,7 @@ export const schoolPrograms = [
     subtitle: 'Clarity & Mindset Building',
     tagline: 'Find your direction and build unstoppable confidence',
     icon: 'compass',
-    gradient: 'from-blue-500 to-purple-600',
+    gradient: 'from-primary-yellow to-primary-yellow',
     duration: '6 weeks',
     phases: [
       {
@@ -36,7 +36,7 @@ export const schoolPrograms = [
     subtitle: 'High-Income Skill Track',
     tagline: 'Master the art of modern marketing and earn independently',
     icon: 'megaphone',
-    gradient: 'from-green-500 to-blue-600',
+    gradient: 'from-primary-yellow to-primary-yellow',
     duration: '12 weeks',
     phases: [
       {
@@ -77,7 +77,7 @@ export const schoolPrograms = [
     subtitle: 'Future-Ready Programming',
     tagline: 'Code the future with AI-powered development skills',
     icon: 'code',
-    gradient: 'from-purple-500 to-pink-600',
+    gradient: 'from-primary-yellow to-primary-yellow',
     duration: '16 weeks',
     phases: [
       {
@@ -118,7 +118,7 @@ export const schoolPrograms = [
     subtitle: 'Content Creation Mastery',
     tagline: 'Create compelling visual stories that capture and convert',
     icon: 'video',
-    gradient: 'from-red-500 to-orange-600',
+    gradient: 'from-primary-yellow to-primary-yellow',
     duration: '10 weeks',
     phases: [
       {
@@ -159,7 +159,7 @@ export const schoolPrograms = [
     subtitle: 'Digital Design Skills',
     tagline: 'Design digital experiences that users love and businesses need',
     icon: 'palette',
-    gradient: 'from-indigo-500 to-blue-600',
+    gradient: 'from-primary-yellow to-primary-yellow',
     duration: '12 weeks',
     phases: [
       {
@@ -200,7 +200,7 @@ export const schoolPrograms = [
     subtitle: 'Entrepreneurship Track',
     tagline: 'Build businesses, master sales, and create independent income',
     icon: 'trendingUp',
-    gradient: 'from-yellow-500 to-red-600',
+    gradient: 'from-primary-yellow to-primary-yellow',
     duration: '14 weeks',
     phases: [
       {
@@ -335,55 +335,55 @@ export const transformationResults = [
     id: 1,
     result: "Knows exactly what to do in life",
     icon: "compass",
-    color: "text-blue-400"
+    color: "text-primary-yellow"
   },
   {
     id: 2,
     result: "Has confidence and communication clarity",
     icon: "messageCircle",
-    color: "text-green-400"
+    color: "text-primary-yellow"
   },
   {
     id: 3,
     result: "Has discipline and mental strength",
     icon: "zap",
-    color: "text-yellow-400"
+    color: "text-primary-yellow"
   },
   {
     id: 4,
     result: "Understands AI, digital tools, and modern work",
     icon: "cpu",
-    color: "text-purple-400"
+    color: "text-primary-yellow"
   },
   {
     id: 5,
     result: "Has at least 1 high-income skill",
     icon: "dollarsign",
-    color: "text-green-400"
+    color: "text-primary-yellow"
   },
   {
     id: 6,
     result: "Can apply for real jobs confidently",
     icon: "briefcase",
-    color: "text-blue-400"
+    color: "text-primary-yellow"
   },
   {
     id: 7,
     result: "Can earn from freelancing",
     icon: "trendingUp",
-    color: "text-orange-400"
+    color: "text-primary-yellow"
   },
   {
     id: 8,
     result: "Can choose career path without confusion",
     icon: "target",
-    color: "text-red-400"
+    color: "text-primary-yellow"
   },
   {
     id: 9,
     result: "Has purpose, direction, and clarity",
     icon: "star",
-    color: "text-yellow-400"
+    color: "text-primary-yellow"
   }
 ];
 

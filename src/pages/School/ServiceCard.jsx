@@ -65,7 +65,7 @@ export default function ServiceCard({ service, index }) {
           </motion.div>
 
           {/* Title */}
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-accent-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-theme-primary mb-4">
             {service.title}
           </h2>
 
@@ -95,7 +95,7 @@ export default function ServiceCard({ service, index }) {
                       initial={{ opacity: 0, x: -20 }}
                       animate={inView ? { opacity: 1, x: 0 } : {}}
                       transition={{ delay: 0.4 + idx * 0.1 + itemIdx * 0.05 }}
-                      className="flex items-start gap-3 text-accent-gray hover:text-accent-white transition-colors group/item"
+                      className="flex items-start gap-3 text-theme-secondary hover:text-theme-primary transition-colors group/item"
                     >
                       <HiCheckCircle className="text-primary-yellow mt-1 flex-shrink-0 group-hover/item:scale-125 transition-transform" />
                       <span className="text-sm md:text-base">{item}</span>
@@ -123,7 +123,7 @@ export default function ServiceCard({ service, index }) {
           style={{ scale, rotate }}
         >
           <div className={`relative h-[500px] rounded-3xl overflow-hidden bg-gradient-to-br ${service.gradient} p-1`}>
-            <div className="absolute inset-0 bg-dark-800/90 backdrop-blur-sm rounded-3xl flex items-center justify-center">
+            <div className="absolute inset-0 bg-theme-primary/90 backdrop-blur-sm rounded-3xl flex items-center justify-center">
               {/* Decorative Pattern */}
               <div className="absolute inset-0 opacity-10">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,0,0.3),transparent_50%)]"></div>

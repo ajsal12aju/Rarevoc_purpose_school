@@ -6,6 +6,7 @@ import ScrollProgress from '../../components/common/ScrollProgress';
 import Hero from './Hero';
 import About from './About';
 import Programs from './Programs';
+import Impact from './Impact';
 import SuccessStories from './SuccessStories';
 import StudentTestimonials from './StudentTestimonials';
 import Admissions from './Admissions';
@@ -31,8 +32,9 @@ export default function SchoolHome() {
         <CursorTrail />
         <Navigation />
         <Hero />
-        <About />
         <Programs />
+        <About />
+        <Impact />
         <SuccessStories />
         <StudentTestimonials />
         <Admissions />

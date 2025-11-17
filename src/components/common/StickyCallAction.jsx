@@ -12,7 +12,7 @@ export default function StickyCallAction() {
         href={`https://wa.me/91${phoneNumber}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex items-center justify-center w-16 h-16 bg-green-500 hover:bg-green-600 rounded-full shadow-2xl hover:shadow-green-500/25 transition-all duration-300"
+        className="group relative flex items-center justify-center w-16 h-16 bg-[#25D366] hover:bg-[#20BA5A] rounded-full shadow-2xl hover:shadow-[#25D366]/25 transition-all duration-300"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, y: 100 }}

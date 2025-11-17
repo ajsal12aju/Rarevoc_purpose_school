@@ -14,14 +14,14 @@ function AdmissionStep({ step, index }) {
       initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
       animate={inView ? { opacity: 1, x: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="flex items-start gap-6 p-6 bg-dark-800/30 backdrop-blur-md border border-primary-yellow/20 rounded-2xl hover:border-primary-yellow/40 transition-all duration-300"
+      className="flex items-start gap-6 p-6 bg-theme-secondary backdrop-blur-md border border-primary-yellow/20 rounded-2xl hover:border-primary-yellow/40 transition-all duration-300"
     >
-      <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-primary-yellow to-yellow-600 rounded-full flex items-center justify-center text-dark-900 font-bold text-lg">
+      <div className="flex-shrink-0 w-12 h-12 bg-primary-yellow/20 rounded-full flex items-center justify-center text-primary-yellow font-bold text-lg">
         {step.number}
       </div>
       <div>
-        <h4 className="text-xl font-semibold text-accent-white mb-2">{step.title}</h4>
-        <p className="text-accent-gray leading-relaxed">{step.description}</p>
+        <h4 className="text-xl font-semibold text-theme-primary mb-2">{step.title}</h4>
+        <p className="text-theme-secondary leading-relaxed">{step.description}</p>
         <div className="flex items-center gap-2 mt-3 text-primary-yellow text-sm font-medium">
           <HiClock className="w-4 h-4" />
           {step.duration}
@@ -43,17 +43,17 @@ function ContactMethod({ method, index }) {
       initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="bg-dark-800/50 backdrop-blur-md border border-primary-yellow/20 rounded-2xl p-8 text-center group hover:border-primary-yellow/40 transition-all duration-300 hover:transform hover:scale-105"
+      className="bg-theme-secondary backdrop-blur-md border border-primary-yellow/20 rounded-2xl p-8 text-center group hover:border-primary-yellow/40 transition-all duration-300 hover:transform hover:scale-105"
     >
-      <div className="w-16 h-16 bg-gradient-to-br from-primary-yellow to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
-        <method.icon className="w-8 h-8 text-white" />
+      <div className="w-16 h-16 bg-primary-yellow/20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform text-primary-yellow">
+        <method.icon className="w-8 h-8 text-theme-primary" />
       </div>
-      <h3 className="text-xl font-bold text-accent-white mb-3">{method.title}</h3>
-      <p className="text-accent-gray mb-6">{method.description}</p>
+      <h3 className="text-xl font-bold text-theme-primary mb-3">{method.title}</h3>
+      <p className="text-theme-secondary mb-6">{method.description}</p>
       <motion.button
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="w-full py-3 px-6 bg-primary-yellow text-dark-900 font-bold rounded-xl hover:bg-yellow-400 transition-colors"
+        className="w-full py-3 px-6 bg-primary-yellow text-dark-900 font-bold rounded-xl hover:bg-primary-yellow/90 transition-colors"
       >
         {method.action}
       </motion.button>
@@ -88,14 +88,8 @@ export default function Admissions() {
     },
     {
       number: 4,
-      title: 'Enrollment & Onboarding',
-      description: 'Complete your enrollment and join our exclusive WhatsApp community. Get your welcome kit and program schedule.',
-      duration: '1 hour'
-    },
-    {
-      number: 5,
       title: 'Start Your Transformation',
-      description: 'Begin your journey with Phase 1: Awareness & Clarity. Meet your mentor and start building your future.',
+      description: 'Complete enrollment, join our WhatsApp community, get your welcome kit, and begin Phase 1 with your mentor.',
       duration: 'Day 1'
     }
   ];
@@ -137,7 +131,7 @@ export default function Admissions() {
   ];
 
   return (
-    <section id="admissions" className="py-20 bg-dark-900">
+    <section id="admissions" className="py-20 bg-theme-primary transition-colors duration-300">
       <div className="section-container">
         {/* Section Header */}
         <motion.div
@@ -157,12 +151,12 @@ export default function Admissions() {
             <span className="text-primary-yellow font-medium">Admissions Open</span>
           </motion.div>
 
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-accent-white mb-6 font-display">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-theme-primary mb-6 font-display">
             Ready to Transform
             <span className="block gradient-text">Your Future?</span>
           </h2>
           
-          <p className="text-xl text-accent-gray max-w-3xl mx-auto leading-relaxed mb-8">
+          <p className="text-xl text-theme-secondary max-w-3xl mx-auto leading-relaxed mb-8">
             Limited seats available. Personal mentorship. Hybrid learning model.
             <span className="text-primary-yellow font-semibold"> Don't let confusion hold you back any longer.</span>
           </p>
@@ -172,19 +166,12 @@ export default function Admissions() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={inView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-red-500/10 border border-red-500/30 rounded-full text-red-300 font-semibold"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-primary-yellow/10 border border-primary-yellow/30 rounded-full text-primary-yellow font-semibold"
           >
-            <HiClock className="text-red-400" />
+            <HiClock className="text-primary-yellow" />
             Only 15 seats remaining for December batch!
           </motion.div>
         </motion.div>
-
-        {/* Contact Methods Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-          {contactMethods.map((method, index) => (
-            <ContactMethod key={index} method={method} index={index} />
-          ))}
-        </div>
 
         {/* Admission Process */}
         <div className="mb-20">
@@ -194,11 +181,11 @@ export default function Admissions() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-center mb-12"
           >
-            <h3 className="text-3xl md:text-4xl font-bold text-accent-white mb-4">
+            <h3 className="text-3xl md:text-4xl font-bold text-theme-primary mb-4">
               Simple Admission Process
             </h3>
-            <p className="text-accent-gray text-lg max-w-3xl mx-auto">
-              From confusion to clarity in just 5 easy steps. We make it simple for you to start your transformation.
+            <p className="text-theme-secondary text-lg max-w-3xl mx-auto">
+              From confusion to clarity in just 4 easy steps. We make it simple for you to start your transformation.
             </p>
           </motion.div>
 
@@ -209,43 +196,17 @@ export default function Admissions() {
           </div>
         </div>
 
-        {/* Program Highlights */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="bg-gradient-to-r from-primary-yellow/10 via-primary-yellow/5 to-primary-yellow/10 border border-primary-yellow/20 rounded-3xl p-8 mb-16"
-        >
-          <h3 className="text-2xl md:text-3xl font-bold text-accent-white mb-8 text-center">
-            What You Get With Rarevoc
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {programHighlights.map((highlight, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.1 * index }}
-                className="flex items-center gap-3"
-              >
-                <highlight.icon className="w-6 h-6 text-primary-yellow flex-shrink-0" />
-                <span className="text-accent-white font-medium">{highlight.text}</span>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
         {/* Final CTA */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-center bg-dark-800/50 backdrop-blur-md border border-primary-yellow/20 rounded-3xl p-12"
+          className="text-center bg-theme-secondary backdrop-blur-md border border-primary-yellow/20 rounded-3xl p-12"
         >
-          <h3 className="text-3xl md:text-4xl font-bold text-accent-white mb-6">
+          <h3 className="text-3xl md:text-4xl font-bold text-theme-primary mb-6">
             Your Future Starts Today
           </h3>
-          <p className="text-accent-gray text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-theme-secondary text-lg mb-8 max-w-2xl mx-auto">
             Every day you wait is a day closer to being stuck in the same cycle. 
             Take action now and transform your life.
           </p>
@@ -268,17 +229,17 @@ export default function Admissions() {
           </div>
 
           {/* Trust Indicators */}
-          <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-accent-gray">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-theme-secondary">
             <div className="flex items-center gap-2">
-              <HiCheckCircle className="text-green-400" />
+              <HiCheckCircle className="text-primary-yellow" />
               <span>No Hidden Fees</span>
             </div>
             <div className="flex items-center gap-2">
-              <HiCheckCircle className="text-green-400" />
+              <HiCheckCircle className="text-primary-yellow" />
               <span>100% Secure Payment</span>
             </div>
             <div className="flex items-center gap-2">
-              <HiCheckCircle className="text-green-400" />
+              <HiCheckCircle className="text-primary-yellow" />
               <span>7-Day Money Back Guarantee</span>
             </div>
           </div>

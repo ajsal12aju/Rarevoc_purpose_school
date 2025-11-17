@@ -1,231 +1,217 @@
 import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import { HiArrowRight, HiClock, HiUsers, HiAcademicCap, HiCodeBracket, HiArrowTrendingUp, HiVideoCamera, HiPaintBrush, HiMegaphone, HiLightBulb } from 'react-icons/hi2';
-import { schoolPrograms } from '../../data/schoolData';
-
-const iconMap = {
-  compass: HiLightBulb,
-  megaphone: HiMegaphone,
-  code: HiCodeBracket,
-  video: HiVideoCamera,
-  palette: HiPaintBrush,
-  trendingUp: HiArrowTrendingUp,
-};
-
-function ProgramCard({ program, index }) {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
-  const IconComponent = iconMap[program.icon] || HiAcademicCap;
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 50 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="bg-dark-800/50 backdrop-blur-md border border-primary-yellow/20 rounded-3xl p-8 hover:border-primary-yellow/40 transition-all duration-500 group hover:transform hover:scale-105"
-    >
-      {/* Program Header */}
-      <div className="flex items-start justify-between mb-6">
-        <div className={`p-4 rounded-2xl bg-gradient-to-br ${program.gradient} shadow-lg`}>
-          <IconComponent className="w-8 h-8 text-white" />
-        </div>
-        <div className="text-right">
-          <span className="inline-flex items-center gap-2 px-4 py-2 bg-primary-yellow/10 text-primary-yellow rounded-full text-sm font-medium">
-            <HiClock className="w-4 h-4" />
-            {program.duration}
-          </span>
-        </div>
-      </div>
-
-      <div className="mb-6">
-        <h3 className="text-2xl font-bold text-accent-white mb-2 group-hover:text-primary-yellow transition-colors">
-          {program.title}
-        </h3>
-        <p className="text-primary-yellow font-semibold mb-2">{program.subtitle}</p>
-        <p className="text-accent-gray leading-relaxed">{program.tagline}</p>
-      </div>
-
-      {/* Program Phases */}
-      <div className="space-y-4 mb-8">
-        {program.phases.map((phase, phaseIndex) => (
-          <div key={phaseIndex} className="border-l-2 border-primary-yellow/30 pl-6">
-            <h4 className="text-lg font-semibold text-accent-white mb-2">
-              {phase.category}
-            </h4>
-            <div className="grid grid-cols-1 gap-2">
-              {phase.items.slice(0, 3).map((item, itemIndex) => (
-                <div key={itemIndex} className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-primary-yellow rounded-full flex-shrink-0"></div>
-                  <span className="text-accent-gray text-sm">{item}</span>
-                </div>
-              ))}
-              {phase.items.length > 3 && (
-                <div className="text-primary-yellow text-sm font-medium mt-1">
-                  +{phase.items.length - 3} more skills
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* CTA Button */}
-      <motion.button
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        className="w-full py-3 px-6 bg-primary-yellow/10 hover:bg-primary-yellow hover:text-dark-900 text-primary-yellow border border-primary-yellow rounded-xl font-medium transition-all duration-300 flex items-center justify-center gap-2 group"
-      >
-        Learn More
-        <HiArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-      </motion.button>
-    </motion.div>
-  );
-}
-
-function ProgramPhases() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
-  const phases = [
-    { phase: 1, title: 'Awareness & Clarity', duration: '2 weeks', description: 'Discover your strengths and career options' },
-    { phase: 2, title: 'Mindset Molding', duration: '2 weeks', description: 'Build confidence and discipline' },
-    { phase: 3, title: 'Future Foundations', duration: '3 weeks', description: 'Master AI tools and digital literacy' },
-    { phase: 4, title: 'Skill Specialization', duration: '8-16 weeks', description: 'Choose your high-income skill track' },
-    { phase: 5, title: 'Portfolio Building', duration: '4 weeks', description: 'Create projects and earning systems' },
-    { phase: 6, title: 'Mentorship & Growth', duration: 'Ongoing', description: 'Continuous support and guidance' }
-  ];
-
-  return (
-    <div className="mt-20">
-      <motion.div
-        ref={ref}
-        initial={{ opacity: 0, y: 30 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.8 }}
-        className="text-center mb-12"
-      >
-        <h3 className="text-3xl md:text-4xl font-bold text-accent-white mb-4">
-          The Rarevoc Transformation System™
-        </h3>
-        <p className="text-accent-gray text-lg max-w-3xl mx-auto">
-          A systematic approach to transform confused youth into confident, skilled professionals
-        </p>
-      </motion.div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {phases.map((phase, index) => (
-          <motion.div
-            key={phase.phase}
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
-            className="relative bg-dark-800/30 backdrop-blur-md border border-primary-yellow/20 rounded-2xl p-6 group hover:border-primary-yellow/40 transition-all duration-300"
-          >
-            <div className="flex items-center gap-4 mb-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-primary-yellow to-yellow-600 rounded-full flex items-center justify-center text-dark-900 font-bold text-lg">
-                {phase.phase}
-              </div>
-              <div>
-                <h4 className="text-xl font-semibold text-accent-white">{phase.title}</h4>
-                <p className="text-primary-yellow text-sm font-medium">{phase.duration}</p>
-              </div>
-            </div>
-            <p className="text-accent-gray leading-relaxed">{phase.description}</p>
-            
-            {index < phases.length - 1 && (
-              <div className="hidden lg:block absolute -right-3 top-1/2 transform -translate-y-1/2 text-primary-yellow/30">
-                <HiArrowRight className="w-6 h-6" />
-              </div>
-            )}
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  );
-}
+import { HiArrowRight, HiCheckCircle } from 'react-icons/hi2';
+import { useInView } from '../../hooks/useInView';
+import { corePrograms } from '../../data/rarevocPrograms';
 
 export default function Programs() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const { ref, inView: isInView } = useInView({ threshold: 0.1 });
 
   return (
-    <section id="programs" className="py-20 bg-dark-900">
-      <div className="section-container">
+    <section id="programs" className="py-20 bg-theme-primary relative overflow-hidden transition-colors duration-300">
+      {/* Background Effects */}
+      <div className="absolute inset-0 bg-theme-primary"></div>
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1)_0%,transparent_70%)]"></div>
+      </div>
+
+      <div className="container mx-auto px-6 relative z-10" ref={ref}>
         {/* Section Header */}
         <motion.div
-          ref={ref}
           initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={inView ? { scale: 1 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary-yellow/10 border border-primary-yellow/30 rounded-full mb-6"
-          >
-            <HiAcademicCap className="text-primary-yellow" />
-            <span className="text-primary-yellow font-medium">Our Programs</span>
-          </motion.div>
-
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-accent-white mb-6 font-display">
-            Choose Your
-            <span className="block gradient-text">Future Skill Track</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-theme-primary mb-4">
+            Two <span className="gradient-text">Game-Changer</span> Programs
           </h2>
-          
-          <p className="text-xl text-accent-gray max-w-3xl mx-auto leading-relaxed">
-            Each program is designed to take you from confusion to confidence, 
-            from skills to salary. <span className="text-primary-yellow font-semibold">Choose the track that excites you.</span>
+          <p className="text-xl text-theme-tertiary max-w-3xl mx-auto">
+            Choose career clarity, complete transformation, or both
           </p>
         </motion.div>
 
         {/* Programs Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-          {schoolPrograms.map((program, index) => (
-            <ProgramCard key={program.id} program={program} index={index} />
+        <div className="space-y-20 max-w-7xl mx-auto">
+          {corePrograms.map((program, programIndex) => (
+            <motion.div
+              key={program.id}
+              initial={{ opacity: 0, y: 50 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: programIndex * 0.3 }}
+              className="relative"
+            >
+              {/* Program Card */}
+              <div className="bg-primary-yellow/5 backdrop-blur-sm border border-primary-yellow/20 rounded-3xl p-8 md:p-12 hover:border-primary-yellow/40 transition-all duration-300">
+                {/* Program Header */}
+                <div className="mb-8">
+                  <div className="inline-block px-4 py-2 bg-primary-yellow/10 backdrop-blur-sm border border-primary-yellow/30 rounded-full mb-4">
+                    <span className="text-primary-yellow font-semibold">
+                      {program.programCode === 'PATH_FINDING' ? 'Program 1' : 'Program 2'}
+                    </span>
+                  </div>
+                  <h3 className="text-3xl md:text-4xl font-bold text-theme-primary mb-3">
+                    {program.name}
+                  </h3>
+                  <p className="text-xl text-theme-secondary mb-2">
+                    {program.subtitle}
+                  </p>
+                  <p className="text-lg text-theme-tertiary mb-4">
+                    {program.tagline}
+                  </p>
+                  <div className="flex flex-wrap gap-4 items-center">
+                    <span className="text-primary-yellow font-semibold">
+                      {program.duration}
+                    </span>
+                    <span className="text-theme-tertiary">|</span>
+                    <span className="text-theme-secondary">
+                      {program.targetAudience}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Program Content */}
+                <div className="space-y-8">
+                  {/* Outcome */}
+                  <div className="bg-theme-secondary backdrop-blur-sm border border-primary-yellow/20 rounded-2xl p-6">
+                    <p className="text-theme-primary text-lg font-semibold mb-2">
+                      What You Get:
+                    </p>
+                    <p className="text-theme-secondary text-lg">
+                      {program.outcome}
+                    </p>
+                  </div>
+
+                  {/* Path-Finding: 5 Steps with concise descriptions */}
+                  {program.phases && (
+                    <div>
+                      <h4 className="text-2xl font-bold text-theme-primary mb-6">
+                        5-Step Transformation Process
+                      </h4>
+                      <div className="space-y-4">
+                        {program.phases.map((phase, index) => (
+                          <motion.div
+                            key={index}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={isInView ? { opacity: 1, x: 0 } : {}}
+                            transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
+                            className="bg-theme-secondary backdrop-blur-sm border border-theme-primary rounded-xl p-6 hover:border-primary-yellow/40 transition-all duration-300"
+                          >
+                            <div className="flex gap-4">
+                              <div className="flex-shrink-0 w-10 h-10 bg-primary-yellow/20 rounded-full flex items-center justify-center">
+                                <span className="text-primary-yellow font-bold">
+                                  {phase.step}
+                                </span>
+                              </div>
+                              <div className="flex-1">
+                                <h5 className="text-theme-primary font-bold text-lg mb-2">
+                                  {phase.phase}
+                                </h5>
+                                <p className="text-theme-secondary text-sm">
+                                  {phase.description}
+                                </p>
+                              </div>
+                            </div>
+                          </motion.div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Transformational: 10 Areas with concise descriptions */}
+                  {program.transformationAreas && (
+                    <div>
+                      <h4 className="text-2xl font-bold text-theme-primary mb-6">
+                        10 Complete Transformation Areas
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-4">
+                        {program.transformationAreas.map((area, index) => (
+                          <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={isInView ? { opacity: 1, y: 0 } : {}}
+                            transition={{ duration: 0.5, delay: 0.4 + index * 0.05 }}
+                            className="bg-theme-secondary backdrop-blur-sm border border-primary-yellow/20 rounded-xl p-5 hover:border-primary-yellow/40 transition-all duration-300"
+                          >
+                            <div className="flex gap-3">
+                              <div className="flex-shrink-0 w-8 h-8 bg-primary-yellow/20 rounded-full flex items-center justify-center">
+                                <span className="text-primary-yellow font-bold text-sm">
+                                  {area.area}
+                                </span>
+                              </div>
+                              <h5 className="text-theme-primary font-bold text-sm">
+                                {area.title}
+                              </h5>
+                            </div>
+                            <p className="text-theme-tertiary text-xs">
+                              {area.focus}
+                            </p>
+                          </motion.div>
+                        ))}
+                      </div>
+
+                      {/* Parallel Skill Workout */}
+                      {program.parallelSkillWorkout && (
+                        <div className="mt-8 bg-primary-yellow/10 backdrop-blur-sm border border-primary-yellow/30 rounded-2xl p-6">
+                          <h5 className="text-xl font-bold text-primary-yellow mb-3">
+                            {program.parallelSkillWorkout.title}
+                          </h5>
+                          <p className="text-theme-secondary">
+                            {program.parallelSkillWorkout.description}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Final Transformation */}
+                  {(program.outcomes || program.finalTransformation) && (
+                    <div className="bg-primary-yellow/10 backdrop-blur-sm border border-primary-yellow/30 rounded-2xl p-6">
+                      <h5 className="text-xl font-bold text-primary-yellow mb-4">
+                        Your Transformation
+                      </h5>
+                      <div className="grid md:grid-cols-2 gap-3">
+                        {(program.outcomes || program.finalTransformation).map((item, index) => (
+                          <div key={index} className="flex items-center gap-2">
+                            <HiCheckCircle className="text-primary-yellow w-5 h-5 flex-shrink-0" />
+                            <span className="text-theme-primary font-medium text-sm">
+                              {item}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* CTA Button */}
+                <div className="mt-8 text-center">
+                  <button className="px-8 py-4 bg-primary-yellow text-black font-semibold rounded-full hover:bg-primary-yellow/90 transform hover:scale-105 transition-all duration-300 shadow-lg shadow-primary-yellow/50 inline-flex items-center gap-2">
+                    Enroll in {program.title}
+                    <HiArrowRight className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
           ))}
         </div>
 
-        {/* Program Phases Timeline */}
-        <ProgramPhases />
-
-        {/* CTA Section */}
+        {/* Bottom CTA */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-center mt-16 bg-gradient-to-r from-primary-yellow/10 via-primary-yellow/5 to-primary-yellow/10 border border-primary-yellow/20 rounded-3xl p-8"
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.8 }}
+          className="mt-16 text-center"
         >
-          <h3 className="text-2xl md:text-3xl font-bold text-accent-white mb-4">
-            Ready to Start Your Transformation?
-          </h3>
-          <p className="text-accent-gray mb-6 max-w-2xl mx-auto">
-            Don't let confusion hold you back. Take the first step towards a confident, skilled, and financially independent future.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <motion.button
-              whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(255,255,0,0.4)' }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 bg-gradient-yellow text-dark-900 font-bold rounded-full hover:shadow-2xl transition-all"
-            >
-              Book Free Consultation
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 border-2 border-primary-yellow text-primary-yellow font-bold rounded-full hover:bg-primary-yellow/10 transition-all"
-            >
-              Download Brochure
-            </motion.button>
+          <div className="bg-primary-yellow/10 backdrop-blur-sm border border-primary-yellow/30 rounded-2xl p-8 max-w-4xl mx-auto">
+            <h3 className="text-2xl md:text-3xl font-bold text-theme-primary mb-4">
+              Not Sure Which Program is Right for You?
+            </h3>
+            <p className="text-theme-secondary text-lg mb-6">
+              Book a free discovery call. We will help you choose the perfect path.
+            </p>
+            <button className="px-8 py-4 bg-primary-yellow text-black font-semibold rounded-full hover:bg-primary-yellow/90 transform hover:scale-105 transition-all duration-300 shadow-lg shadow-primary-yellow/50">
+              Book Free Discovery Call
+            </button>
           </div>
         </motion.div>
       </div>
