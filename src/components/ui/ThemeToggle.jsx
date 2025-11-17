@@ -17,11 +17,11 @@ export default function ThemeToggle() {
     >
       {/* Sliding Circle */}
       <motion.div
-        className={`absolute w-5 h-5 rounded-full shadow-lg flex items-center justify-center ${
+        className={`absolute top-1 w-5 h-5 rounded-full shadow-lg flex items-center justify-center ${
           isDark ? 'bg-primary-yellow' : 'bg-white'
         }`}
         animate={{
-          x: isDark ? 0 : 28
+          x: isDark ? 2 : 30
         }}
         transition={{
           type: 'spring',
@@ -37,9 +37,9 @@ export default function ThemeToggle() {
       </motion.div>
 
       {/* Icons on track */}
-      <div className="absolute inset-0 flex items-center justify-between px-2 pointer-events-none">
-        <HiMoon className={`w-3 h-3 transition-opacity duration-300 ${isDark ? 'opacity-0' : 'opacity-40'}`} />
-        <HiSun className={`w-3 h-3 transition-opacity duration-300 ${isDark ? 'opacity-40' : 'opacity-0'}`} />
+      <div className="absolute inset-0 flex items-center justify-between px-2.5 pointer-events-none">
+        <HiMoon className={`w-3 h-3 transition-opacity duration-300 ${isDark ? 'opacity-0' : 'opacity-40 text-gray-600'}`} />
+        <HiSun className={`w-3 h-3 transition-opacity duration-300 ${isDark ? 'opacity-40 text-primary-yellow' : 'opacity-0'}`} />
       </div>
     </motion.button>
   );
